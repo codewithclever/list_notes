@@ -7,5 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Note extends Model
 {
     // protected $guarded = [];
-    protected $fillable = ['user_id', 'title', 'text'];
+    protected $fillable = ['user_id', 'uuid', 'title', 'text'];
+
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
 }
