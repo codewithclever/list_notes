@@ -19,8 +19,8 @@
                     @method('DELETE')
                     @csrf
                     <x-primary-button class="bg-red-500 hover:bg-red-600 focus:bg-red-600"
-                        onclick="return confirm('Are you sure you want to delete this note?')">Delete
-                        note</x-primary-button>
+                        onclick="return confirm('Move note to trash ?')">Move
+                        to trash</x-primary-button>
                 </form>
             </div>
             <div class="bg-white p-6 overflow-hidden shadow-sm sm:rounded-lg">
