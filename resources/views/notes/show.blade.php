@@ -28,6 +28,11 @@
                 <div class="flex gap-6">
                     <p><strong>Deleted at:</strong> {{ $note->deleted_at->diffForHumans() }}</p>
 
+                    <form class="ml-auto" action="{{ route('trashed.update', $note) }}" method="POST">
+                        @method('PUT')
+                        @csrf
+                        <x-primary-button>Restore Note</x-primary-button>
+                    </form>
                     {{-- <x-link-button href="{{ route('notes.edit', $note) }}" class="ml-auto">Edit note</x-link-button>
                     <form action="{{ route('notes.destroy', $note) }}" method="POST">
                         @method('DELETE')
