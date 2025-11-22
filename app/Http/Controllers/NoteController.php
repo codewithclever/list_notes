@@ -63,7 +63,10 @@ class NoteController extends Controller
      */
     public function edit(Note $note)
     {
-        //
+        if ($note->user_id !== Auth::id()) {
+            abort(403);
+        }
+        return view('notes.edit')->with('note', $note);
     }
 
     /**
@@ -71,7 +74,7 @@ class NoteController extends Controller
      */
     public function update(Request $request, Note $note)
     {
-        //
+        dd($request);
     }
 
     /**
