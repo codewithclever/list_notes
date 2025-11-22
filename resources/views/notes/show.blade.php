@@ -33,14 +33,14 @@
                         @csrf
                         <x-primary-button>Restore Note</x-primary-button>
                     </form>
-                    {{-- <x-link-button href="{{ route('notes.edit', $note) }}" class="ml-auto">Edit note</x-link-button>
-                    <form action="{{ route('notes.destroy', $note) }}" method="POST">
+
+                    <form action="{{ route('trashed.destroy', $note) }}" method="POST">
                         @method('DELETE')
                         @csrf
                         <x-primary-button class="bg-red-500 hover:bg-red-600 focus:bg-red-600"
-                            onclick="return confirm('Move note to trash ?')">Move
-                            to trash</x-primary-button>
-                    </form> --}}
+                            onclick="return confirm('Are you sure you wish to delete this note forever? This action cannot be undone')">Delete
+                            forever</x-primary-button>
+                    </form>
                 </div>
             @endif
             <div class="bg-white p-6 overflow-hidden shadow-sm sm:rounded-lg">

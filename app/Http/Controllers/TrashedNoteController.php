@@ -34,4 +34,15 @@ class TrashedNoteController extends Controller
         return to_route('notes.index')->with('success', 'Note restored successfully.');
 
     }
+
+    public function destroy(Note $note)
+    {
+        if (!$note->user->is(Auth::user())) {
+            abort(403);
+        }
+
+        $note->forceDelete();
+
+        return to_route('trashed.index')->with('success', 'Note deleted permanently.');
+    }
 }
