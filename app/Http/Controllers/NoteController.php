@@ -46,7 +46,7 @@ class NoteController extends Controller
 
         $note->save();
 
-        return to_route('notes.show', $note);
+        return to_route('notes.index', $note)->with('success', 'Note created successfully.');
 
     }
 
@@ -105,6 +105,6 @@ class NoteController extends Controller
 
         $note->delete();
 
-        return to_route('notes.index');
+        return to_route('notes.index')->with('success', 'Note deleted successfully.');
     }
 }
